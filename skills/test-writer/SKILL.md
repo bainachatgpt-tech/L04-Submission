@@ -1,6 +1,6 @@
 ---
 name: test-writer
-description: Turn one L04 report into a regression test
+description: Write one focused pytest regression from one bug report.
 ---
 
-Use the report and target file. Output one standalone pytest test using the named function and a concrete expected value. Check that the input separates the broken behavior from the documented behavior. For security fixes, verify the safe contract with test-only values. Output Python code only.
+Use the named function and the case in the report. Import the function from the supplied module and write a single test_ function. Assert the documented result with a specific value. For a boundary bug, use the boundary itself. For a security fix, check safe behavior using ordinary inputs or a mock of the safe interface. Keep tests deterministic and isolated. Output only executable Python. Do not include production edits, prose, or fences.
