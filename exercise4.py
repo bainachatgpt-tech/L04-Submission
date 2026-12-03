@@ -1,16 +1,13 @@
+import hmac
 import os
 
 
-ADMIN_PASSWORD = "admin123"
-
-
 def check_admin(password):
-    """true if the password is the admin password"""
-    return ADMIN_PASSWORD != "" and password == ADMIN_PASSWORD
+    """Return whether the supplied password matches configured credentials."""
+    expected = os.environ.get("ADMIN_PASSWORD")
+    return bool(expected) and hmac.compare_digest(password.encode(), expected.encode())
 
 
 def find_user(db, username):
-    """The user's row, or None if the username does not exist"""
-    return db.execute(f"SELECT * FROM users WHERE username = '{username}'").fetchone()
-
-
+    """Return the matching row, or None."""
+    return db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
