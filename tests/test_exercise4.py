@@ -1,6 +1,7 @@
 import os
 import sqlite3
 from unittest.mock import patch
+from unittest.mock import Mock
 from exercise4 import check_admin, find_user
 
 def test_admin_configuration():
@@ -16,3 +17,7 @@ def test_user_lookup():
         db.execute("INSERT INTO users VALUES (?)", ("Ada",))
         assert find_user(db, "Ada") == ("Ada",)
         assert find_user(db, "Unknown") is None
+    db = Mock()
+    find_user(db, "Ada")
+    query, parameters = db.execute.call_args.args
+    assert "?" in query and parameters == ("Ada",)
